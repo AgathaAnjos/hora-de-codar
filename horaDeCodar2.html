@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // teste com if else
+
+      // 1. Escreva um programa em que o usuário informe dois números. Então escreva em tela o maior deles.
+      var numUm = parseInt(prompt("Digite o primeiro número: "));
+      var numDois = parseInt(prompt("Digite o segundo número: "));
+
+      if (numUm > numDois) {
+        alert(numUm + " é maior que " + numDois);
+      } else if (numDois > numUm) {
+        alert(numDois + " é maior que " + numUm);
+      } else {
+        alert("Erro! Número inválido.");
+      }
+
+      // 2. Faça um programa que leia um valor informado pelo usuário e diga se o valor informado é positivo, negativo ou zero.
+      var valor = prompt("Digite um valor: ");
+
+      if (valor > 0) {
+        alert("O número " + valor + " é positivo");
+      } else if (valor == 0) {
+        alert("O número " + valor + " é igual a zero");
+      } else if (valor < 0) {
+        alert("O número " + valor + " é negativo");
+      } else {
+        alert("Erro! Número inválido.");
+      }
+
+      // /* x -- y == true; x -- y === false
+      //   == -> igualdade/ comparação do tipo
+      //   === -> igualdade estrita/ comparação de tudo */
+
+      // 3. Faça um programa para ler 3 valores (considere que não serão informados valores iguais) e escrever o maior deles.
+      var valor = parseInt(prompt("Digite o 1° número: "));
+      var valor1 = parseInt(prompt("Digite o 2° número: "));
+      var valor2 = parseInt(prompt("Digite o 3° número: "));
+
+      if (valor == valor1 || valor == valor2 || valor1 == valor2) {
+        alert("Insira números diferentes.");
+      } else if (valor > valor1 && valor > valor2) {
+        alert(
+          "O número " +
+            valor +
+            " é maior que o " +
+            valor1 +
+            " e maior que o valor " +
+            valor2
+        );
+      } else if (valor1 > valor && valor1 > valor2) {
+        alert(
+          "O número " +
+            valor1 +
+            " é maior que o " +
+            valor +
+            " e maior que " +
+            valor2
+        );
+      } else if (valor2 > valor && valor2 > valor1) {
+        alert(
+          "O número " +
+            valor2 +
+            " é maior que o " +
+            valor +
+            " e maior que " +
+            valor1
+        );
+      } else {
+        alert(Erro);
+      }
+
+      // 4. Faça um programa que leia 3 valores informados pelo usuário (considere que não serão informados valores iguais) e escrever a soma dos 2 maiores.
+      var valor1 = parseInt(prompt("Digite o 1° número: "));
+      var valor2 = parseInt(prompt("Digite o 2° número: "));
+      var valor3 = parseInt(prompt("Digite o 3° número: "));
+
+      var valores = [valor1, valor2, valor3];
+      // array (lista) das variáveis
+
+      valores.sort((a, b) => a - b);
+      // .sort (organiza os tamanhos do maior para o menor)
+
+      var soma = valores[1] + valores[2];
+      // soma dos maiores números
+
+      alert("A soma é dos dois maiores é " + soma);
+
+      // 5.  Faça um programa que leia 6 valores informados pelo usuário, calcule, exiba os números informados e escreva a média aritmética desses valores lidos.
+      var valor1 = parseInt(prompt("Digite o 1° número: "));
+      var valor2 = parseInt(prompt("Digite o 2° número: "));
+      var valor3 = parseInt(prompt("Digite o 3° número: "));
+      var valor4 = parseInt(prompt("Digite o 4° número: "));
+      var valor5 = parseInt(prompt("Digite o 5° número: "));
+      var valor6 = parseInt(prompt("Digite o 6° número: "));
+
+      var valores = [valor1, valor2, valor3, valor4, valor5, valor6];
+
+      var soma = 0;
+
+      for (var num = 0; num < valores.length; num++) {
+        // .length: renderiza a quantidade de elementos que o array tem.
+        soma = soma + valores[num];
+      }
+
+      var media = soma / valores.length;
+
+      alert("Os valores informados são: " + valores.join(", "));
+      // .join: exibi o array de forma legível para o usuário
+
+      alert("A média aritmética dos valores é: " + media);
+
+      // 6. Faça um programa que receba quatro valores informados pelo usuário, mas informe somente o primeiro, o último e o maior de todos eles (considere que todos os números informados serão diferentes)
+
+      var valor1 = parseInt(prompt("Digite o 1° número: "));
+      var valor2 = parseInt(prompt("Digite o 2° número: "));
+      var valor3 = parseInt(prompt("Digite o 3° número: "));
+      var valor4 = parseInt(prompt("Digite o 4° número: "));
+
+      var primeiro = valor1;
+      var ultimo = valor4;
+
+      var maior = valor1;
+
+      if (
+        valor1 == valor2 ||
+        valor1 == valor3 ||
+        valor1 == valor4 ||
+        valor2 == valor3 ||
+        valor2 == valor4 ||
+        valor3 == valor4
+      ) {
+        alert("Erro! Digite valores diferentes");
+        return;
+      } else if (valor2 > maior) {
+        maior = valor2;
+      } else if (valor3 > maior) {
+        maior = valor3;
+      } else valor4 > maior;
+      maior = valor4;
+
+      alert(
+        "Primeiro valor: " +
+          primeiro +
+          "\nÚltimo valor: " +
+          ultimo +
+          "\nMaior valor: " +
+          maior
+      );
+
+      // 7. Faça um programa que leia 6 números que o usuário vai informar. Todos os números lidos com valor inferior a 72 devem ser somados. Escreva o valor final da soma efetuada e também todos valores que o usuário informou.
+      var soma = 0;
+      var valores = "";
+
+      // laço de repetição
+      for (var num = 1; num <= 6; num++) {
+        var numeros = parseInt(prompt("Digite o " + num + "° número"));
+
+        if (isNaN(numeros)) {
+          // not a number/ é um não número?
+          alert("Digite um valor válido.");
+          num--;
+          continue;
+          // passa para próxima interação, apenas pula para o resto do código.
+        }
+
+        // if/ else dentro do laço
+        if (num === 1) {
+          valores = numeros;
+        } else {
+          valores += ", " + numeros;
+        }
+
+        if (numeros < 72) {
+          soma += numeros;
+        }
+      }
+
+      alert("Valores infomados: " + valores);
+      alert("Soma dos valores menores que 72: " + soma);
+
+      // 8. Escreva um programa que calcule a média de quatro números informados pelo usuário, mas somente se esses números forem maiores que 0 e menores que 10. No final, se a média for maior que cinco o usuário receberá uma mensagem "Você passou no teste". Em qualquer outra situação, ele receberá uma mensagem de "tente novamente"
+      var soma = 0;
+      var conta = 0;
+
+      for (var valor = 1; valor <= 4; valor++) {
+        var num = parseInt(prompt("Digite o " + valor + "° número: "));
+
+        if (isNaN(num) || num <= 0 || num >= 10) {
+          alert("Erro. Digite um número maior que 0 e menor que 10.");
+          continue;
+        }
+
+        soma += num;
+        conta++;
+      }
+
+      var media = soma / conta;
+
+      if (media > 5) {
+        alert("Parabéns! Você passou no teste, sua média é: " + media);
+      } else {
+        alert("Não foi dessa vez! Tente novamente. Sua média é: " + media);
+      }
+
+      // 9. Escreva um programa para ler o ano de nascimento de uma pessoa e escrever uma mensagem que diga se ela poderá ou não votar este ano (não é necessário considerar o mês em que ela nasceu).
+
+      var anoNasci = parseInt(prompt("Digite seu ano de nascimento: "));
+
+      if (isNaN(anoNasci) || anoNasci <= 0) {
+        alert("Digite um ano válido.");
+      } else {
+        var anoAtual = new Date().getFullYear();
+        // pega o ano atual
+        var idade = anoAtual - anoNasci;
+      }
+
+      if (idade >= 16) {
+        alert("Você tem " + idade + " e pode votar este ano.");
+      } else {
+        alert("Você tem " + idade + "e não pode votar esse ano.");
+      }
+
+      // 10. Tendo como entrada a altura e o gênero designado ao nascer (codificado da seguinte forma: 1: feminino - 2: masculino - ) de uma pessoa, construa um programa que calcule e imprima seu peso ideal, utilizando as seguintes fórmulas.
+      var altura = parseFloat(prompt("Digite sua altura: "));
+      var genero = parseFloat(
+        prompt("Digite o número do seu gênero \n(1 = F e 2 = M): ")
+      );
+
+      if (isNaN(altura) || altura <= 0) {
+        alert("Altura inválida.");
+      } else if (genero !== 1 && genero == 2) {
+        alert("Erro. Digite 1 para feminino e 2 para masculino.");
+      } else {
+        var pesoIdeal;
+        if (genero === 1) {
+          pesoIdeal = 62.1 * altura - 44.7;
+        } else {
+          pesoIdeal = 72.7 * altura - 58;
+        }
+
+        alert("Seu peso ideal é: " + pesoIdeal.toFixed(2) + "kg");
+      }
+
+      /* 11. Uma micro calculadora. Escreva um programa para ler 2 valores inteiros informados pelo usuário e uma das seguintes operações a serem executadas
+      (codificada da seguinte forma: 1. Adição, 2. Subtração, 3. Divisão, 4. Multiplicação).O programa deve calcular e escrever o resultado dessa operação sobre os dois valores lidos. */
+      var valor1 = parseInt(prompt("Digite o primeiro valor: "));
+      var valor2 = parseInt(prompt("Digite o segundo valor: "));
+
+      var operacao = parseInt(
+        prompt(
+          "Escolha a operação: \n1.adição \n2.subtração \n3.divisão \n4.multiplicação"
+        )
+      );
+
+      if (isNaN(valor1) || isNaN(valor2)) {
+        alert("Erro. Digite um valor válido.");
+      } else {
+        var resultado;
+
+        if (operacao === 1) {
+          resultado = valor1 + valor2;
+          alert(
+            "Resultado da soma entre " +
+              valor1 +
+              " e " +
+              valor2 +
+              " é: " +
+              resultado
+          );
+        } else if (operacao === 2) {
+          resultado = valor1 - valor2;
+          alert(
+            "Resultado da subtração entre " +
+              valor1 +
+              " e " +
+              valor2 +
+              " é: " +
+              resultado
+          );
+        } else if (operacao === 3) {
+          if (valor2 === 0) {
+            alert("Erro. Digite um número maior que zero.");
+          } else {
+            resultado = valor1 / valor2;
+            alert(
+              "Resultado da divisão entre " +
+                valor1 +
+                " e " +
+                valor2 +
+                " é: " +
+                resultado
+            );
+          }
+        } else if (operacao === 4) {
+          resultado = valor1 * valor2;
+          alert(
+            "Resultado da multiplicação entre " +
+              valor1 +
+              " e " +
+              valor2 +
+              " é: " +
+              resultado
+          );
+        } else {
+          alert("Operação inválida. Escolha 1, 2, 3 ou 4 para prosseguir.");
+        }
+      }
+    </script>
+  </body>
+</html>

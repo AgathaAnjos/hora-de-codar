@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // 1 Crie um programa onde o usuário possa cadastrar estudantes sem limites, e, em seguida, Se o usuário digitar "PARE" o programa deve exibir a quantidade de estudantes cadastrados e a lista com cada um deles.
+      var estudantes = [];
+
+      while (true) {
+        var nome = prompt(
+          "Digite o nome do(a) estudante. \nDigite 'pare' para finalizar a execução."
+        );
+
+        if (nome.toLowerCase() === "pare") {
+          break;
+        }
+
+        if (nome === "") {
+          alert("Digite um nome válido.");
+          continue;
+        }
+
+        estudantes.push(nome);
+      }
+
+      alert(
+        "Quantidade de estudantes cadastrados: " +
+          estudantes.length +
+          "\n" +
+          "Lista de estudantes: \n" +
+          estudantes.join("\n")
+      );
+
+      // // 2 Crie uma array de planetas que inclua "Terra", "Marte", "Plutão", "Vênus", "Júpiter", "Saturno"  e, em seguida, peça ao usuário para digitar o nome de um planeta. Verifique se o planeta que o usuário informou está na array e informe ao usuário.
+      var planetas = ["Terra", "Marte", "Plutão", "Vênus", "Júpter", "Saturno"];
+
+      var p = prompt("Digite o nome de algum planeta: ");
+
+      if (p === null || p.trim() === "") {
+        alert("Digite um planeta válido.");
+      } else {
+        p = p.trim();
+        // .trim(): remove espaços antes e depois da string
+
+        var encontrado = planetas.some(function (planeta) {
+          return planeta.toLowerCase() === p.toLowerCase();
+        });
+        // .some(): verifica se pelo menos um elemento do array satisfaz uma condição
+        // .toLowerCase(): converte todos os caracteres de uma string para letras minúsculas.
+
+        if (encontrado) {
+          alert(p + " está na lista dos planetas!");
+        } else {
+          alert(p + " não está na lista dos planetas.");
+        }
+      }
+
+      /* 3 Vamos criar uma lista de compras. 
+      Crie uma array de frutas, exiba-a ao usuário e, em seguida, peça ao usuário para digitar o nome de uma das frutas. 
+      Caso a fruta esteja no array, remova-a e exiba a mensagem "Fruta foi retirada da lista". 
+      Peça novamente para o usuário digitar o nome de uma fruta para ser removida. 
+      Sempre que o usuário procurar por uma fruta que não está no array exiba a mensagem "Fruta indisponível no nosso mercado". 
+      Quando o array não possuir mais itens dentro de si, escreva "Lista de compras finalizada".*/
+
+      var frutas = ["Morango", "Laranja", "Manga", "Limão", "Framboesa"];
+
+      while (frutas.length > 0) {
+        alert("Frutas disponíveis: " + frutas.join(", "));
+
+        var frutaEscolhida = prompt(
+          "Digite o nome de uma das frutas disponíveis para remover: "
+        );
+
+        if (!frutaEscolhida || frutaEscolhida.trim() === "") {
+          alert("Digite uma das frutas escolhidas.");
+          continue;
+        }
+
+        frutaEscolhida = frutaEscolhida.trim().toLocaleLowerCase();
+
+        var index = frutas.findIndex(
+          (fruta) => fruta.toLocaleLowerCase() === frutaEscolhida
+        );
+        // findIndex: procura o índice do primeiro elemento que satisfaz uma condição (função de teste)
+        // indexOf: procura a posição (índice) de um elemento dentro do array
+        // =>: arrow function, forma mais curta de escrever funções
+
+        if (index !== -1) {
+          frutas.splice(index, 1);
+          // .splice: remove, adiciona ou substitui elementos em um array
+          alert("Fruta retirada da lista.");
+        } else {
+          alert("Fruta indisponível.");
+        }
+      }
+
+      alert("Lista de compra finalizada.");
+    </script>
+  </body>
+</html>
