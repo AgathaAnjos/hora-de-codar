@@ -1,0 +1,162 @@
+<html>
+  <head>
+    <script>
+      let saldo = 100.5;
+      let extrato = [];
+
+      let nome = prompt("Para prosseguir, digite seu nome.");
+      let comprimento = alert(`Olá ${nome} é um prazer ter você por aqui!`);
+
+      function inicio() {
+        let escolha = parseInt(
+          prompt(
+            "Selecione uma opção 1.) Saldo  2.) Extrato 3.) Saque  4.)Depósito  5.) Transferência  6.) Sair"
+          )
+        );
+
+        switch (escolha) {
+          case 1:
+            ver_saldo();
+            break;
+
+          case 2:
+            ver_extrato();
+            break;
+
+          case 3:
+            fazer_saque();
+            break;
+
+          case 4:
+            fazer_deposito();
+            break;
+
+          case 5:
+            fazer_tranferencia();
+            break;
+
+          case 6:
+            sair();
+            break;
+
+          default:
+            erro();
+            break;
+        }
+      }
+
+      // if (escolha === 1) {
+      //   ver_saldo();
+      // } else if (escolha === 2) {
+      //   fazer_deposito();
+      // } else if (escolha === 3) {
+      //   fazer_saque();
+      // } else if (escolha === 4) {
+      //   sair();
+      // } else {
+      //   erro();
+      // }
+
+      function ver_saldo() {
+        alert(`Seu saldo atual é: ${saldo}`);
+        inicio();
+      }
+
+      function fazer_deposito() {
+        let deposito = parseFloat(prompt("Qual o valor para depósito?"));
+
+        if (isNaN(deposito) || deposito === "") {
+          alert("Por favor, informe um número.");
+          fazer_deposito();
+        } else if (deposito <= 0) {
+          alert("Operação não realizada.");
+          fazer_deposito();
+        } else {
+          saldo += deposito;
+          extrato.push(`Depósito de R$ ${deposito.toFixed(2)}`);
+          ver_saldo();
+        }
+      }
+
+      function fazer_saque() {
+        let saque = parseFloat(prompt("Qual o valor você deseja sacar?"));
+
+        if (isNaN(saque) || saque === "") {
+          alert("Por favor, informe um número.");
+          fazer_saque();
+        } else if (saque > saldo) {
+          alert("Operação não realizada.");
+          fazer_saque();
+        } else if (saque <= 0) {
+          alert("Operação não realizada.");
+          fazer_saque();
+        } else {
+          saldo -= saque;
+          extrato.push(`Saque de R$ ${saque.toFixed(2)}`);
+          ver_saldo();
+        }
+      }
+
+      function fazer_tranferencia() {
+        let conta = prompt("Digite o número da conta que deseja transferir: ");
+
+        if (isNaN(conta) || conta === "") {
+          alert("Por favor, informe um número.");
+          fazer_tranferencia();
+        }
+
+        let tranferencia = parseFloat(
+          prompt("Informe o valor que deseja tranferir")
+        );
+
+        if (isNaN(tranferencia) || tranferencia <= 0) {
+          alert("Operação não realizada.");
+          fazer_tranferencia();
+        } else if (tranferencia > saldo) {
+          alert("Operação não realizada.");
+          fazer_tranferencia();
+        } else {
+          saldo -= tranferencia;
+          extrato.push(
+            `Transferência de R$ ${tranferencia.toFixed(
+              2
+            )} para a conta ${conta}`
+          );
+          alert("Tranferência realizada com sucesso!");
+          ver_saldo();
+        }
+      }
+
+      function ver_extrato() {
+        if (extrato.length === 0) {
+          alert("Seu extrato está vazio.");
+        } else {
+          let contExtrato = "Seu extrato: \n\n";
+
+          for (let i = 0; i < extrato.length; i++) {
+            contExtrato += i + 1 + ". " + extrato[i] + "\n";
+          }
+          alert(contExtrato);
+        }
+      }
+
+      function erro() {
+        alert("Por favor, informe um número entre 1 e 6.");
+        inicio();
+      }
+
+      function sair() {
+        let confirma = confirm("Você deseja sair?");
+        if (confirma) {
+          window.close();
+        } else {
+          inicio();
+        }
+      }
+
+      inicio();
+    </script>
+  </head>
+
+  <body></body>
+</html>
